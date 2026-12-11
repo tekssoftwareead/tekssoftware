@@ -14,7 +14,10 @@ export const ADM_TIPOS = {
   curso: {
     tabela: "cursos", rotulo: "curso", paiCampo: "categoria_id",
     campos: [
-      { nome: "titulo", rotulo: "Título do curso", tipo: "texto", obrigatorio: true },
+      { nome: "titulo", rotulo: "Título do curso (função do sistema)", tipo: "texto", obrigatorio: true,
+        dica: "Ex.: Contas a Receber. Cada função é um curso independente, com as próprias aulas." },
+      { nome: "categoria_id", rotulo: "Sistema (pasta)", tipo: "select", fonte: "categorias", obrigatorio: true, vazio: "— escolha o sistema —",
+        dica: "Os cursos ficam agrupados por sistema. Para mover o curso, escolha outro sistema." },
       { nome: "descricao", rotulo: "Descrição", tipo: "area", dica: "A pesquisa e o assistente de IA também leem este texto." },
       { nome: "capa", rotulo: "Imagem de capa (link)", tipo: "texto", url: true,
         dica: "Opcional. Se ficar vazio, usa a imagem da primeira aula do YouTube." },

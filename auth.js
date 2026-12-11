@@ -16,7 +16,7 @@ export const Auth = {
   /* admin e aluno veem tudo; cliente só vê os sistemas liberados para ele */
   temAcesso(catId) {
     const s = this._s;
-    return !s || s.perfil !== "cliente" || !s.liberados || s.liberados.indexOf(catId) > -1;
+    return !s || (s.perfil !== "cliente" && s.perfil !== "colaborador") || !s.liberados || s.liberados.indexOf(catId) > -1;
   },
 
   /* chamada depois do login (ou ao abrir a página com login salvo) */
@@ -35,7 +35,7 @@ export const Auth = {
     }
 
     let liberados = null;
-    if (p.papel === "cliente") {
+    if (p.papel === "cliente" || p.papel === "colaborador") {
       const { data: acessos, error: erroAcessos } = await sb.from("acessos")
         .select("categoria_id, valido_ate")
         .eq("user_id", user.id);

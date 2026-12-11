@@ -8,15 +8,17 @@ import { Auth } from "../../nucleo/auth.js";
 import { esc, porOrdem, ytId, miniaturaYT, plural } from "../../nucleo/helpers.js";
 import { miniaturaAula } from "../aula.js";
 import { ADM_TIPOS, campoHtml } from "./campos.js";
-import { ICONE, avisar, abrirJanela, confirmar, botaoIcone, estadoVazio } from "./ui.js";
+import { ICONE, avisar, abrirJanela, confirmar, botaoIcone, estadoVazio, copiarTexto } from "./ui.js";
 import { desenharUsuarios } from "./usuarios.js";
+import { desenharLiberados } from "./liberados.js";
 
 // guarda o que está aberto/fechado na árvore, para não fechar tudo a cada alteração
 const ADM = { abertos: new Set(), secao: "conteudo", corpo: null };
 
 const SECOES = {
   conteudo: { nome: "Conteúdo", icone: ICONE.conteudo },
-  usuarios: { nome: "Usuários", icone: ICONE.usuarios }
+  usuarios: { nome: "Usuários", icone: ICONE.usuarios },
+  liberados: { nome: "Cursos liberados", icone: ICONE.ativar }
 };
 
 /* ================= ENTRADA DA TELA ================= */
@@ -50,6 +52,7 @@ export function viewAdmin(secao) {
   ADM.corpo = document.getElementById("adm-corpo");
 
   if (ADM.secao === "usuarios") return desenharUsuarios(ADM.corpo);
+  if (ADM.secao === "liberados") return desenharLiberados(ADM.corpo);
 
   // um único "ouvinte" para todos os botões
   ADM.corpo.addEventListener("click", (e) => {
@@ -82,6 +85,7 @@ function botoesAdm(tipo, id, ativo, temAtivo, comOrdem = true) {
   const base = `data-tipo="${tipo}" data-id="${esc(id)}"`;
   return `
     ${comOrdem ? botaoIcone("subir", ICONE.subir, "Mover para cima", base) + botaoIcone("descer", ICONE.descer, "Mover para baixo", base) : ""}
+    ${tipo === "curso" || tipo === "aula" ? botaoIcone("copiar", ICONE.link, "Copiar link", base) : ""}
     ${botaoIcone("editar", ICONE.editar, "Editar", base)}
     ${temAtivo ? botaoIcone("alternar", ativo ? ICONE.olho : ICONE.olhoFechado, ativo ? "Despublicar (virar rascunho)" : "Publicar", base, ativo ? "" : "apagado") : ""}
     ${botaoIcone("excluir", ICONE.lixo, "Excluir", base, "perigo")}`;
@@ -253,6 +257,7 @@ async function acaoAdmin(acao, tipo, id, pai) {
     if (!item) return;
 
     if (acao === "editar") return abrirFormulario(tipo, item);
+    if (acao === "copiar") return copiarLink(tipo, item);
 
     if (acao === "alternar") {
       const { error } = await sb.from(ADM_TIPOS[tipo].tabela).update({ ativo: !item.ativo }).eq("id", item.id);
@@ -268,6 +273,14 @@ async function acaoAdmin(acao, tipo, id, pai) {
     console.error(e);
     avisar("Não foi possível concluir: " + (e.message || e), true);
   }
+}
+
+// link direto do curso ou da aula, para o suporte enviar. As permissões valem no servidor:
+// quem não tem o curso liberado não consegue abrir o conteúdo, mesmo com o link.
+async function copiarLink(tipo, item) {
+  const url = new URL("./", location.href).href + (tipo === "curso" ? "#/curso/" : "#/aula/") + item.id;
+  try { await copiarTexto(url); } catch (e) { return avisar("Não consegui copiar o link.", true); }
+  avisar(item.ativo ? "Link copiado! Só abre para quem tem o curso liberado." : "Link copiado, mas este item está em rascunho: ninguém além de você o vê ainda.");
 }
 
 async function moverItem(tipo, item, delta) {
@@ -338,7 +351,7 @@ function abrirFormulario(tipo, item, paiId) {
 
   const valorInicial = (c) => {
     if (c.tipo === "check") return editando ? !!item[c.nome] : true;
-    return editando ? (item[c.nome] == null ? "" : item[c.nome]) : "";
+    return editando ? (item[c.nome] == null ? "" : item[c.nome]) : (c.nome === cfg.paiCampo ? paiId : "");
   };
 
   // onde o item novo vai ficar (ajuda a não criar no lugar errado)
@@ -406,7 +419,7 @@ function abrirFormulario(tipo, item, paiId) {
           const linha = Object.assign({}, dados);
           if (tipo !== "artigo") linha.ordem = proximaOrdem(tipo, paiId);
           linha.id = tipo === "sistema" ? slugUnico(dados.nome) : novoId();
-          if (cfg.paiCampo) linha[cfg.paiCampo] = paiId;
+          if (cfg.paiCampo && !linha[cfg.paiCampo]) linha[cfg.paiCampo] = paiId;
 
           const { error } = await sb.from(cfg.tabela).insert(linha);
           if (error) throw error;
