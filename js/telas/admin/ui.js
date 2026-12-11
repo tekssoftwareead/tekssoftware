@@ -28,6 +28,8 @@ export const ICONE = {
   alerta: svg('<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>'),
   copiar: svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
   gerar: svg('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
+  link: svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  grafico: svg('<path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/>'),
   relogio: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
 };
 
@@ -104,8 +106,7 @@ export function abrirJanela({ icone, titulo, subtitulo, corpo = "", textoSalvar 
       if (r !== false) fechar();
       else { botaoSalvar.disabled = false; botaoSalvar.textContent = textoSalvar; }
     } catch (err) {
-      // avisos de preenchimento (senha curta etc.) aparecem só na janela; erros do banco vão também para o console
-      if (err && (err.code || err.status)) console.error(err);
+      console.error(err);
       mostrarErro(err && err.message ? err.message : String(err));
       botaoSalvar.disabled = false;
       botaoSalvar.textContent = textoSalvar;
