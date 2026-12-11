@@ -448,8 +448,95 @@ body.escuro .adm-validade input { color-scheme: dark; }
 .man-nota { margin-top: 16px; color: var(--muda); font-size: .82rem; line-height: 1.5; }
 @media (max-width: 640px) { .man-envio { padding: 16px; } .man-sistema { width: 100%; } }
 
-/* celular: nome da pessoa inteiro (sem cortar) e o perfil (Cliente, Administrador...) na linha de baixo */
-@media (max-width: 640px) {
-  .adm-usr-id strong { white-space: normal; overflow-wrap: anywhere; }
-  .adm-usr-papel { grid-column: 2 / -1; grid-row: auto; justify-content: flex-start; }
+/* ================= MELHORIAS DO PAINEL (só telas administrativas) ================= */
+
+/* tabela de usuários mais legível */
+.adm-usr-cab { position: sticky; top: 0; z-index: 2; color: var(--texto); background: var(--adm-suave); border-bottom: 1px solid var(--adm-linha); }
+.adm-usr { padding: 16px 18px; }
+.adm-usr:not(.adm-usr-cab):nth-child(even) { background: var(--adm-suave); }
+.adm-usr:not(.adm-usr-cab):hover { background: var(--primaria-clara); }
+.adm-usr-id strong { font-size: .98rem; }
+.adm-usr-sis { gap: 6px; }
+.adm-pill { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+/* botões com texto (Editar, Progresso) */
+.adm-mini-btn svg { flex: none; }
+.adm-mini-btn.destaque { background: var(--grad); border-color: transparent; color: #04210f; }
+.adm-mini-btn.destaque:hover { box-shadow: var(--sombra-forte); color: #04210f; }
+
+/* filtros fáceis de encontrar */
+.adm-ferramentas { padding: 14px 16px; background: var(--card); border: 1px solid var(--borda); border-radius: 18px; box-shadow: var(--sombra); }
+.adm-filtro-curso { display: flex; align-items: center; gap: 8px; color: var(--muda); font-size: .82rem; font-weight: 700; }
+.adm-filtro-curso select { height: 40px; max-width: 240px; padding: 0 12px; background: var(--campo); color: var(--texto); border: 1.5px solid var(--borda); border-radius: 999px; font-size: .88rem; outline: none; }
+.adm-filtro-curso select:focus { border-color: var(--primaria); box-shadow: 0 0 0 4px rgba(30,230,81,.15); }
+
+/* ficha da pessoa (topo da janela de edição) */
+.adm-ficha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 18px; padding: 14px 16px; background: var(--adm-suave); border: 1px solid var(--borda); border-radius: 14px; }
+.adm-ficha-id { flex: 1 1 200px; min-width: 0; }
+.adm-ficha-id strong { display: block; color: var(--texto); overflow-wrap: anywhere; }
+.adm-ficha-id small { color: var(--muda); font-size: .84rem; overflow-wrap: anywhere; }
+.adm-ficha-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* cursos liberados: sistema -> cursos da pasta -> já liberados */
+.lab-passo { margin: 14px 0 6px; color: var(--texto); font-size: .86rem; font-weight: 700; }
+.lab-passo small { color: var(--muda); font-weight: 400; }
+.adm-cursos-lista { max-height: 280px; overflow-y: auto; }
+.adm-sis-linha .adm-check > span { line-height: 1.35; }
+.adm-liberados { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.adm-lib { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 9px 12px; background: var(--adm-suave); border: 1px solid var(--borda); border-radius: 10px; font-size: .88rem; }
+.adm-lib-nome { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
+.adm-lib .adm-mini-btn { color: var(--erro); }
+.adm-lib .adm-mini-btn:hover { border-color: var(--erro); color: var(--erro); }
+
+/* progresso da pessoa (janela do administrador) */
+.prg-curso { margin-bottom: 12px; background: var(--card); border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; }
+.prg-curso > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; list-style: none; cursor: pointer; }
+.prg-curso > summary::-webkit-details-marker { display: none; }
+.prg-curso > summary:hover { background: var(--adm-suave); }
+.prg-tit { flex: 1 1 220px; min-width: 0; }
+.prg-tit strong { display: block; color: var(--texto); }
+.prg-tit small { display: block; margin-top: 2px; color: var(--muda); font-size: .8rem; }
+.prg-curso .progresso { width: 150px; }
+.prg-aulas { padding: 4px 16px 14px; border-top: 1px solid var(--borda); }
+.prg-aulas h4 { margin: 14px 0 6px; color: var(--muda); font-size: .78rem; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+.prg-aulas ul { list-style: none; }
+.prg-aulas li { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: .9rem; }
+.prg-marca { flex-shrink: 0; width: 20px; height: 20px; display: grid; place-items: center; border: 1.5px solid var(--borda); border-radius: 50%; color: transparent; }
+.prg-marca svg { width: 12px; height: 12px; }
+.prg-nome { flex: 1; min-width: 0; color: var(--texto); font-weight: 600; overflow-wrap: anywhere; }
+.prg-aulas li small { flex-shrink: 0; color: var(--muda); font-weight: 600; }
+.prg-feita .prg-marca { background: var(--primaria); border-color: var(--primaria); color: #fff; }
+.prg-feita small { color: var(--primaria-escura); }
+.prg-andamento .prg-marca { border-color: var(--primaria); box-shadow: inset 0 0 0 3px var(--primaria-clara); }
+
+/* 4 perfis cabem em 2 colunas */
+.adm-opcoes { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 640px) { .adm-opcoes { grid-template-columns: 1fr; } .adm-filtro-curso { width: 100%; } .adm-filtro-curso select { max-width: none; flex: 1; } }
+
+/* ---------- aba Cursos liberados ---------- */
+.adm-lib-sistema { margin-bottom: 16px; }
+.adm-lib-cursos { display: flex; flex-direction: column; gap: 10px; padding: 4px 16px 16px; }
+.adm-lib-curso { padding: 12px 14px; background: var(--adm-suave); border: 1px solid var(--borda); border-radius: 14px; }
+.adm-lib-topo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.adm-lib-gente { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.adm-pessoa { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; background: var(--card); border: 1px solid var(--borda); border-radius: 999px; font-size: .86rem; font-weight: 600; }
+.adm-pessoa i { color: var(--muda); font-style: normal; font-size: .74rem; font-weight: 700; }
+.adm-pessoa button { width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: var(--muda); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.adm-pessoa button:hover { background: var(--adm-verm-bg); color: var(--erro); }
+.adm-pessoa.vence { border-color: var(--adm-ambar); } .adm-pessoa.vencido { border-color: var(--erro); }
+
+/* ---------- aba Progresso ---------- */
+.adm-prgl { display: grid; grid-template-columns: 42px minmax(150px, 1.2fr) minmax(150px, 1.2fr) minmax(180px, 1.1fr) 80px 100px auto; align-items: center; gap: 14px; padding: 14px 18px; border-top: 1px solid var(--borda); }
+.adm-prgl:first-child { border-top: none; }
+.adm-prgl-cab { background: var(--adm-suave); color: var(--texto); font-size: .72rem; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; border-bottom: 1px solid var(--adm-linha); }
+.adm-prgl:not(.adm-prgl-cab):nth-child(even) { background: var(--adm-suave); }
+.adm-prgl:not(.adm-prgl-cab):hover { background: var(--primaria-clara); }
+.adm-prgl-barra { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.adm-prgl-barra .progresso { width: 100%; max-width: 190px; }
+@media (max-width: 960px) {
+  .adm-prgl { grid-template-columns: 42px 1fr auto; gap: 8px 14px; }
+  .adm-prgl-cab { display: none; }
+  .adm-prgl > :nth-child(n+3) { grid-column: 2 / -1; }
+  .adm-prgl .adm-acoes { justify-content: flex-start; }
 }
+@media (max-width: 640px) { .adm-abas a span { font-size: .8rem; } .adm-abas { overflow-x: auto; } }
