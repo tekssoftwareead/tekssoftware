@@ -50,7 +50,9 @@ export function viewCursos(catId) {
   app.innerHTML = `
     <section class="hero hero-cursos">
       <h1>Cursos</h1>
-      <p class="cursos-sub">Escolha o sistema para ver os treinamentos disponíveis.</p>
+      <div class="search">
+        <input id="busca" type="search" placeholder="Filtrar cursos" aria-label="Filtrar cursos" autocomplete="off">
+      </div>
       <div class="filtros">
         ${cats.map(c => `<button class="chip${Auth.temAcesso(c.id) ? "" : " bloqueado"}" data-cat="${esc(c.id)}">${Auth.temAcesso(c.id) ? "" : ICONE_CADEADO}${esc(c.nome)}</button>`).join("")}
       </div>
@@ -64,9 +66,12 @@ export function viewCursos(catId) {
   const lista = document.getElementById("lista");
   const vazio = document.getElementById("vazio");
   const contador = document.getElementById("contador");
+  const busca = document.getElementById("busca");
 
   function desenhar() {
-    const itens = sel ? Store.cursos(sel) : [];
+    const t = normTexto(busca.value.trim());
+    const base = sel ? Store.cursos(sel) : [];
+    const itens = base.filter(c => !t || normTexto(c.titulo + " " + (c.descricao || "")).includes(t));
     lista.innerHTML = itens.map(linhaCurso).join("");
     contador.textContent = plural(itens.length, "curso", "cursos");
     vazio.textContent = !liberadas.length
@@ -91,6 +96,7 @@ export function viewCursos(catId) {
     desenhar();
   }));
 
+  busca.addEventListener("input", desenhar);
   marcar();
   desenhar();
 
