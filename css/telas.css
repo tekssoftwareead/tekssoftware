@@ -87,7 +87,7 @@ body { overflow-x: clip; }
 }
 .card-q-icone svg { width: 22px; height: 22px; }
 .card-q h3 { font-size: .96rem; font-weight: 700; margin-bottom: 3px; }
-.card-q p { line-height: 1.5; color: var(--muda); font-size: .86rem; text-align: justify; }
+.card-q p { line-height: 1.5; color: var(--muda); font-size: .86rem; text-align: left; }
 @media (max-width: 700px) {
   .quem-grid { grid-template-columns: 1fr; }
 }
@@ -132,5 +132,78 @@ body { overflow-x: clip; }
   .curso-card { min-height: 0; padding: 30px 26px 32px; }
 }
 
-/* celular: texto dos cards do "Quem somos" alinhado à esquerda (justificado abria buracos entre as palavras) */
-@media (max-width: 640px) { .card-q p { text-align: left; } }
+/* ================= AJUSTE: caixinhas do Quem somos sem espaço esticado entre as palavras ================= */
+/* texto sempre alinhado à esquerda, sem esticar os espaços */
+.quem-grid .card-q p {
+  text-align: left;
+  text-align-last: left;
+  text-justify: none;
+  word-spacing: normal;
+  hyphens: none;
+}
+/* Acabamento visual da página inicial */
+@media (min-width: 761px) {
+  #view-home .hero { padding-top: clamp(64px, 9.5vh, 94px); }
+  #view-home .cursos-secao { padding-top: 48px; }
+}
+
+#view-home .hero h1 {
+  max-width: 22ch;
+  margin-inline: auto;
+}
+
+#view-home .lema { line-height: 1.5; }
+
+#home-view .header :is(.nav-pesquisa, .busca-celular):focus-visible,
+#view-home .sistema-card:focus-visible {
+  outline: 2px solid var(--primaria-escura);
+  outline-offset: 4px;
+}
+
+body:not(.contrast) #home-view .header :is(.nav-pesquisa, .busca-celular) {
+  background: color-mix(in srgb, var(--primaria-clara) 48%, var(--barra-bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primaria-escura) 24%, var(--borda));
+}
+
+body:not(.contrast) #home-view .header :is(.nav-pesquisa, .busca-celular):hover {
+  background: var(--barra-hover);
+}
+
+#view-home .secao-titulo::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin: 9px auto 0;
+  border-radius: 999px;
+  background: var(--grad);
+}
+
+#view-home .sistema-card {
+  border-radius: 24px;
+  box-shadow: 0 3px 9px rgba(15, 23, 42, .04), 0 12px 26px rgba(15, 23, 42, .08);
+}
+#view-home .sistema-card:hover { transform: translateY(-2px); }
+
+body:not(.contrast) #view-home .sistema-card:not(.bloqueado) .curso-card-icone {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 4px 10px rgba(5, 160, 106, .16);
+}
+
+#view-home .curso-card-botao { box-shadow: none; }
+#view-home .sistema-card:hover .curso-card-botao { box-shadow: 0 4px 12px rgba(5, 160, 106, .2); }
+
+#view-home .quem-secao {
+  margin-top: clamp(36px, 5vw, 58px);
+  padding-block: clamp(25px, 4vw, 50px);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--primaria-clara) 34%, var(--fundo));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-home .sistema-card,
+  #view-home .curso-card-botao,
+  #view-home .curso-card-botao span { transition: none; }
+
+  #view-home .sistema-card:hover,
+  #view-home .sistema-card:hover .curso-card-botao span { transform: none; }
+}
