@@ -2,7 +2,7 @@
 // Para criar uma tela nova: crie o arquivo em js/telas e adicione uma linha em "rotas".
 // O painel admin só abre para quem tem o perfil "admin" (tabela perfis do banco).
 import { Auth } from "./auth.js";
-import { loginView, homeView, app, viewHomeEl, mostrar, naoEncontrado } from "./dom.js";
+import { loginView, homeView, app, mostrar, naoEncontrado } from "./dom.js";
 import { viewHome } from "../telas/inicio.js";
 import { viewArtigos, viewArtigo } from "../telas/artigos.js";
 import { viewCursos, viewCurso } from "../telas/cursos.js";
@@ -11,14 +11,6 @@ import { viewBusca } from "../telas/resultados.js";
 import { viewAdmin } from "../telas/admin/painel.js";
 import { fecharBusca } from "../componentes/pesquisa.js";
 import { fecharModal } from "../componentes/modal.js";
-
-// troca de página suave: a tela nova aparece com um fade rápido (veja .troca no geral.css)
-function animar(el) {
-  if (!el) return;
-  el.classList.remove("troca");
-  void el.offsetWidth;          // reinicia a animação
-  el.classList.add("troca");
-}
 
 const rotas = [
   { padrao: /^\/$/, view: viewHome },
@@ -56,9 +48,8 @@ export function rotear() {
       mostrar(r.view === viewHome);
       app.innerHTML = "";
       r.view.apply(null, m.slice(1));
-      animar(r.view === viewHome ? viewHomeEl : app);
       marcarMenu(caminho);
-      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo(0, 0);
       return;
     }
   }
@@ -69,7 +60,6 @@ export function rotear() {
 export function showView() {
   const logged = Auth.isLoggedIn();
   loginView.hidden = logged;
-  animar(logged ? homeView : loginView);
   homeView.hidden = !logged;
 
   if (logged) {
